@@ -1,5 +1,28 @@
 # Changelog
 
+## 4.14.0
+
+### Features
+
+- The Unity of Bugs sample opens on a single catalogue of SDK samples, grouped by category, with compact rows that say what each sample sends to Sentry. It works in portrait and landscape, and the feedback button no longer covers the menu. Its scripts keep the SDK usage in `Scripts/Samples/`, one file per tab, apart from the app around it in `Scripts/Scaffolding/`. ([#2958](https://github.com/getsentry/sentry-unity/pull/2958))
+
+### Fixes
+
+- On macOS, Sentry's binaries no longer break the app's code signature, and "Create Xcode Project" exports now include them. Unity places them in the app as plugins before it signs it, and only the selected backend's files ship. With the Native backend the crash handler ships as `Contents/PlugIns/SentryCrash.bundle`. Release packages ship the binaries signed with Sentry's Developer ID and notarized. ([#2953](https://github.com/getsentry/sentry-unity/pull/2953))
+- Android: Keep sending C# events from Android 7.1 (API 25) and older after sentry.io moves its TLS certificates to Let's Encrypt in February 2027 ([announcement](https://sentry.io/changelog/were-changing-our-tls-certificate-authority-in-february-2027)). On those devices, the C# SDK's uploads to sentry.io in IL2CPP builds also trust a bundled ISRG Root X1, the Let's Encrypt root they may lack. It skips this when you set `CreateHttpMessageHandler`. ([#2989](https://github.com/getsentry/sentry-unity/pull/2989))
+
+### Dependencies
+
+- Bump Native SDK from v0.17.6 to v0.17.8 ([#2960](https://github.com/getsentry/sentry-unity/pull/2960), [#2980](https://github.com/getsentry/sentry-unity/pull/2980))
+  - [changelog](https://github.com/getsentry/sentry-native/blob/master/CHANGELOG.md#0178)
+  - [diff](https://github.com/getsentry/sentry-native/compare/0.17.6...0.17.8)
+- Bump Java SDK from v8.64.0 to v8.68.0 ([#2946](https://github.com/getsentry/sentry-unity/pull/2946), [#2955](https://github.com/getsentry/sentry-unity/pull/2955), [#2966](https://github.com/getsentry/sentry-unity/pull/2966), [#2968](https://github.com/getsentry/sentry-unity/pull/2968), [#2981](https://github.com/getsentry/sentry-unity/pull/2981))
+  - [changelog](https://github.com/getsentry/sentry-java/blob/main/CHANGELOG.md#8680)
+  - [diff](https://github.com/getsentry/sentry-java/compare/8.64.0...8.68.0)
+- Bump CLI from v3.8.2 to v3.8.4 ([#2974](https://github.com/getsentry/sentry-unity/pull/2974))
+  - [changelog](https://github.com/getsentry/sentry-cli/blob/master/CHANGELOG.md#384)
+  - [diff](https://github.com/getsentry/sentry-cli/compare/3.8.2...3.8.4)
+
 ## 4.13.0
 
 ### Behavioral Changes
